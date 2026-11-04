@@ -1,8 +1,25 @@
 import tkinter as tk
 
-ventana = tk.TK()
+ventana = tk.Tk()
 ventana.geometry("400x400")
 
+ventana.mainloop()
+
+#E: nombre
+#S: retorna una matriz 
+#R: entrada nombre debe ser tipo string
+def cargar_mapa(nombre):
+    if isinstance(nombre,str):
+        lista = []
+        with open(nombre,"w") as archivo:
+            lineas = archivo.readlines()
+            for i in lineas:
+                lista+= [i.strip()]
+            return lista
+    else:
+        print("Error: nombre debe ser tipo string")
+
+     
 #E: aa
 #S:
 #R:
