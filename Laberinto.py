@@ -3,6 +3,7 @@ import tkinter as tk
 ventana = tk.Tk()
 ventana.geometry("400x400")
 
+ventana.bind("<KeyPress>", detectar_tecla)
 ventana.mainloop()
 
 #E: nombre
@@ -47,3 +48,24 @@ def detectar_movimiento(tecla,M,cor):
                 return True
             else:
                 return False
+
+def iniciar_nivel():
+    matriz = cargar_archivo("nivel.txt") #aqui debo interactur con la interfaz
+    posicion = buscar_posicion(matriz)
+    llaves = []
+    movimientos = 0 #no he definido cuantos movimientos son el limite
+    objetos = 0
+    ventana.bind("<KeyPress>",lambda event:juego(event,matriz, posicion, llaves, objetos,movimientos))
+#E: n/a
+#S:
+#R:
+def juego(matriz,posicion,llaves,movimientos):
+    while True:
+        tecla = event.keysym
+        if detectar_movimiento(tecla,matriz,posicion):
+            if movimiento_jugador(tecla,matriz,posicion,llaves):
+                movimientos-=1
+                if movimientos == 0:
+                    return game_over()
+                if movimiento_guardianes(matriz): #nota: que retorne False si no atrapo al jugador
+                    return game_over()
