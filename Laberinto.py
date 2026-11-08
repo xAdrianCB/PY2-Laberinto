@@ -69,3 +69,15 @@ def juego(matriz,posicion,llaves,movimientos):
                     return game_over()
                 if movimiento_guardianes(matriz): #nota: que retorne False si no atrapo al jugador
                     return game_over()
+#E: matriz
+#S: retorn el indice de la posicion de "J" en la matriz
+#R: n/a
+def buscar_posicion(matriz):
+    fil = 0
+    for lista in matriz:
+        col = 0
+        for i in lista:
+            if i == "J":
+                return [fil,col]
+            col+= 1
+        fil+= 1
