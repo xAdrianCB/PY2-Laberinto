@@ -8,13 +8,13 @@ ventana.mainloop()
 #E: nombre
 #S: retorna una matriz 
 #R: entrada nombre debe ser tipo string
-def cargar_mapa(nombre):
+def cargar_archivo(nombre):
     if isinstance(nombre,str):
         lista = []
-        with open(nombre,"w") as archivo:
+        with open(nombre,"r") as archivo:
             lineas = archivo.readlines()
             for i in lineas:
-                lista+= [i.strip()]
+                lista+= [i.strip().split(";")]
             return lista
     else:
         print("Error: nombre debe ser tipo string")
