@@ -36,7 +36,8 @@ def cargar_mapa(nivel):
                 indice += 1
             if len(lista) != len(lista[0]):
                 if validar_rectangular(lista):
-                    return lista
+                    if encontrar_puerta(lista):
+                        return lista
     else:
         print("Error: nombre debe ser tipo string")
 #E: matriz
@@ -50,6 +51,29 @@ def validar_rectangular(matriz):
         return True
     else:
         return "Error: entradaba debe ser tipo lista"
+
+def encontrar_puerta(matriz):
+    puerta1 = ["A","B","C","D","E","F","G","H","I"]
+    llaves1 = ["1","2","3","4","5","6","7","8","9"]
+    res1 = []
+    res2 = []
+    for fila in matriz:
+        for elem in fila:
+            for n in puerta1:
+                if elem == n:
+                    res1+= [elem]
+            for n in llaves1:
+                if elem == n:
+                    res2+= [elem]
+
+    for i in range(len(res2)): #no rpetidos
+        for n in range(i+1, len(res2)):
+            if res2[i] == res2[n]:
+                return False
+    for i in range(len(llaves1)): #cada llave pa su candado brrr
+        if llaves1[i] in res2 and puerta1[i] not in res1:
+            return False
+    return True
 
 #E: aa
 #S:
@@ -80,7 +104,7 @@ def detectar_movimiento(tecla,M,cor):
                 return False
 
 def iniciar_nivel():
-    matriz_f = matris_segundo_plano(matriz)
+    matriz_f = matriz_segundo_plano(matriz)
     matriz = cargar_archivo("nivel.txt") #aqui debo interactur con la interfaz
     posicion = buscar_posicion(matriz)
     llaves = []
