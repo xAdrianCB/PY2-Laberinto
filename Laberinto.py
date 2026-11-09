@@ -3,7 +3,6 @@ import tkinter as tk
 ventana = tk.Tk()
 ventana.geometry("400x400")
 
-ventana.bind("<KeyPress>", detectar_tecla)
 ventana.mainloop()
 
 #E: nombre
@@ -19,8 +18,39 @@ def cargar_archivo(nombre):
             return lista
     else:
         print("Error: nombre debe ser tipo string")
+#E: nivel
+#S: retorna una matriz 
+#R: entrada nivel debe ser tipo string
+def cargar_mapa(nivel):
+    if isinstance(nivel,str):
+        lista = []
+        with open(nivel,"r") as archivo:
+            lineas = archivo.readlines()
+            indice = 0
+            for linea in lineas:
+                if indice != 0:
+                    temp=[]
+                    for n in linea.strip():
+                        temp+= [n]
+                    lista+= [temp]
+                indice += 1
+            if len(lista) != len(lista[0]):
+                if validar_rectangular(lista):
+                    return lista
+    else:
+        print("Error: nombre debe ser tipo string")
+#E: matriz
+#S: valor booleano, True si cumple con tener la misma cantidad de columnas, False sino
+#R: matriz debe ser tipo lista
+def validar_rectangular(matriz):
+    if isinstance(matriz,list):
+        for i in matriz:
+            if len(i) != len(matriz[0]):
+                return False
+        return True
+    else:
+        return "Error: entradaba debe ser tipo lista"
 
-     
 #E: aa
 #S:
 #R:
@@ -67,13 +97,18 @@ def juego(event,matriz,posicion,llaves,movimientos,matriz_f):
                 print("puerta abierta")
             if movimiento_salida(tecla,matriz,posicion,llaves):
                 movimiento-= 1
+                #actualizar_interfaz()
                 return chiken_winner()
             if movimiento_jugador(tecla,matriz,posicion,llaves):
                 movimientos-=1
+                #actualizar_interfaz()
                 if movimientos == 0:
                     return game_over()
                 if movimiento_guardianes(matriz,matriz_f): #nota: que retorne False si no atrapo al jugador
                     return game_over()
+                else:
+                    return
+                    #actualizar_interfaz()
 #E: matriz
 #S: retorn el indice de la posicion de "J" en la matriz
 #R: n/a
@@ -314,8 +349,8 @@ def movimiento_guardianes(matriz, matriz2):
 
             if matriz[fila][col] == "O":
                 if matriz[fila-1][col] == "J":
-                    matriz[fila-1][col] = "O":
-                    matriz[fila][col] = ".":
+                    matriz[fila-1][col] = "O"
+                    matriz[fila][col] = "."
                     return True
                 if matriz[fila+1][col] == "J":
                     matriz[fila+1][col] = "0"
