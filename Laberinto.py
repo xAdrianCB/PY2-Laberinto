@@ -94,30 +94,26 @@ def movimiento_puerta(tecla,matriz,posicion,llaves):
         for i in range(len(puerta)-1):
             if matriz[posicion[0]-1][posicion[1]] == puerta[i]:
                 if int(llaves[0]) == i+1:
-                    if verificar_objetos(matriz): #true si no hay mas objetos en el mapa
-                        return True
-                    #aqui deberia notificar que falta objetos por recoger
+                    matriz[posicion[0]-1][posicion[1]] = "."
+                #aqui deberia notificar que falta objetos por recoger
         return False
     elif tecla == "s":
         for i in range(len(puerta)-1):
             if matriz[posicion[0]+1][posicion[1]] == puerta[i]:
                 if int(llaves[0]) == i+1:
-                    if verificar_objetos(matriz):
-                        return True
+                    matriz[posicion[0]+1][posicion[1]] = "."
         return False
     elif tecla == "d":
             for i in range(len(puerta)-1):
                 if matriz[posicion[0]][posicion[1]+1] == puerta[i]:
                     if int(llaves[0]) == i+1:
-                        if verificar_objetos(matriz):
-                            return True
+                        matriz[posicion[0]][posicion[1]+1] = "."
             return False
     elif tecla == "a":
             for i in range(len(puerta)-1):
                 if matriz[posicion[0]][posicion[1]-1] == puerta[i]:
                     if int(llaves[0]) == i+1:
-                        if verificar_objetos(matriz):
-                            return True
+                        matriz[posicion[0]][posicion[1]-1] = "."
             return False
 #E: tecla,matriz,posicion,llaves
 #S: retorna True o False segun cumple las condiciones/ modifica la matriz directamente
