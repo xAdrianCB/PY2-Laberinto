@@ -400,6 +400,16 @@ def matriz_segundo_plano(matriz):
         matriz2 += [temp]
     return matriz2
 
+#E:matriz, matriz2, fila, col
+#S: modifica la matriz y matriz2, se encarga de restaurar los objetos
+#R: n/a
+def restaurar_objeto(matriz, matriz2, fila, col):
+    if matriz2[fila][col] != 0:
+        matriz[fila][col] = matriz2[fila][col]
+        matriz2[fila][col] = 0
+    else:
+        matriz[fila][col] = "."
+
 #E: matriz, matriz2
 #S: retorna True si algun guardia o vigilante atrapa el jugador
 #R: n/a
@@ -413,9 +423,10 @@ def movimiento_guardianes(matriz, matriz2):
                 if matriz[fila][col+1] in obstaculos:
                     matriz[fila][col] = "<"
                 elif matriz[fila][col+1] == ".":
+                    restaurar_objeto(matriz,matriz2,fila,col)
                     matriz[fila][col+1] = ">"
-                    matriz[fila][col] = "."
                 else:
+                    restaurar_objeto(matriz,matriz2,fila,col)
                     matriz2[fila][col+1] = matriz[fila][col+1]
                     matriz[fila][col+1] = ">"
 
@@ -425,9 +436,10 @@ def movimiento_guardianes(matriz, matriz2):
                 if matriz[fila][col-1] in obstaculos:
                     matriz[fila][col] = ">"
                 elif matriz[fila][col-1] == ".":
+                    restaurar_objeto(matriz,matriz2,fila,col)
                     matriz[fila][col-1] = "<"
-                    matriz[fila][col] = "."
                 else:
+                    restaurar_objeto(matriz,matriz2,fila,col)
                     matriz2[fila][col-1] = matriz[fila][col-1]
                     matriz[fila][col-1] = "<"
 
@@ -437,23 +449,25 @@ def movimiento_guardianes(matriz, matriz2):
                 if matriz[fila-1][col] in obstaculos:
                     matriz[fila][col] = "v"
                 elif matriz[fila-1][col] == ".":
+                    restaurar_objeto(matriz,matriz2,fila,col)
                     matriz[fila-1][col] = "^"
-                    matriz[fila][col] = "."
                 else:
+                    restaurar_objeto(matriz,matriz2,fila,col)
                     matriz2[fila-1][col] = matriz[fila-1][col]
                     matriz[fila-1][col] = "^"
 
             if matriz[fila][col] == "v":
                 if matriz[fila+1][col] == "J":
                     return True
-                if matriz[fila][col-1] in obstaculos:
+                if matriz[fila+1][col] in obstaculos:
                     matriz[fila][col] = "^"
                 elif matriz[fila+1][col] == ".":
+                    restaurar_objeto(matriz,matriz2,fila,col)
                     matriz[fila+1][col] = "v"
-                    matriz[fila][col] = "."
                 else:
-                    matriz2[fila][col-1] = matriz[fila][col-1]
-                    matriz[fila][col-1] = "v"
+                    restaurar_objeto(matriz,matriz2,fila,col)   
+                    matriz2[fila+1][col] = matriz[fila+1][col]
+                    matriz[fila+1][col] = "v"
 
             if matriz[fila][col] == "O":
                 if matriz[fila-1][col] == "J":
