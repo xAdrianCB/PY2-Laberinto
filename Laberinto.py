@@ -1,9 +1,6 @@
 import tkinter as tk
 
-ventana = tk.Tk()
-ventana.geometry("400x400")
 
-ventana.mainloop()
 
 #E: nombre
 #S: retorna una matriz 
@@ -158,9 +155,37 @@ def detectar_movimiento(tecla,M,cor):
             else:
                 return False
 
+#E: aa
+#S:
+#R:
+def actualizar_interfaz(matriz):
+    imagen_jugador = tkPhotoImage(file="jugador.png")
+    imagen_pared = tkPhotoImage(file="pared.png")
+    imagen_suelo = tkPhotoImage(file="suelo.png")
+    imagen_salida = tkPhotoImage(file="salida.png")
+    imagen_puerta = tkPhotoImage(file="puerta.png")
+    imagen_llave = tkPhotoImage(file="llave.png")
+
+    imagenes =  [["J",imagen_jugador],["#",imagen_pared],[".",imagen_suelo],["S",imagen_salida],["A",imagen_puerta],["1",imagen_llave]]
+
+    for fil in range(len(matriz)):
+        for col in range(len(matriz[fil])):
+            elemento = matriz[fil][col]
+            if elemento in ["A","B","C","D","E","F","G","H","I"]: 
+                imagen = imagen_puerta
+            elif elemento in ["1","2","3","4","5","6","7","8","9"]:
+                imagen = imagen_llave
+            else:
+                for elem in imagenes:
+                    if elem[0] == elemento:
+                        imagen = elem[1]
+                        break
+            etiqueta = tk.Label(marco,image=imagen)
+            etiqueta.grid(row=fil, column=col)
+
 def iniciar_nivel():
     matriz_f = matriz_segundo_plano(matriz)
-    matriz = cargar_archivo("nivel.txt") #aqui debo interactur con la interfaz
+    matriz = cargar_archivo("nivel1.txt") #aqui debo interactur con la interfaz
     posicion = buscar_posicion(matriz)
     llaves = []
     movimientos = 0 #no he definido cuantos movimientos son el limite
@@ -501,3 +526,18 @@ def no_obstaculos_v(matriz,col,menor,mayor,obstaculos):
         for ob in obstaculos:
             if matriz[n][col] == ob:
                 return False
+ventana = tk.Tk()
+ventana.geometry("400x400")
+menu_principal = tk.Button(ventana,text="Menu Principal")
+menu_principal.pack()
+seleccionNivel = tk.Button(ventana,text="Seleccion de nivel")
+seleccionNivel.pack()
+pantallaJuego = tk.Button(ventana,text="Pantalla de Juego",command=iniciar_nivel)
+pantallaJuego.pack()
+mejorMarca = tk.Button(ventana,text="Mejores Marcas")
+mejorMarca.pack()
+
+marco = tk.Frame(ventana, bg="black")
+marco.place(x=50, y=50)
+
+ventana.mainloop()
