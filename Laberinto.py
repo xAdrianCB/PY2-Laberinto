@@ -50,15 +50,16 @@ def detectar_movimiento(tecla,M,cor):
                 return False
 
 def iniciar_nivel():
+    matriz_f = matris_segundo_plano(matriz)
     matriz = cargar_archivo("nivel.txt") #aqui debo interactur con la interfaz
     posicion = buscar_posicion(matriz)
     llaves = []
     movimientos = 0 #no he definido cuantos movimientos son el limite
-    ventana.bind("<KeyPress>",lambda event:juego(event,matriz, posicion, llaves,movimientos))
+    ventana.bind("<KeyPress>",lambda event:juego(event,matriz, posicion, llaves,movimientos,matriz_f))
 #E: n/a
 #S:
 #R:
-def juego(event,matriz,posicion,llaves,movimientos):
+def juego(event,matriz,posicion,llaves,movimientos,matriz_f):
     while True:
         tecla = event.keysym
         if detectar_movimiento(tecla,matriz,posicion):
@@ -71,7 +72,7 @@ def juego(event,matriz,posicion,llaves,movimientos):
                 movimientos-=1
                 if movimientos == 0:
                     return game_over()
-                if movimiento_guardianes(matriz): #nota: que retorne False si no atrapo al jugador
+                if movimiento_guardianes(matriz,matriz_f): #nota: que retorne False si no atrapo al jugador
                     return game_over()
 #E: matriz
 #S: retorn el indice de la posicion de "J" en la matriz
@@ -240,3 +241,14 @@ def movimiento_salida(tecla,matriz,posicion):
                 return True
         return False
 
+#E: matriz
+#S: retorna matriz2
+#R: n/a
+def matriz_segundo_plano(matriz):
+    matriz2 = []
+    for fila in matriz:
+        temp = []
+        for col in fila:
+            temp+= [0]
+        matriz2 += temp
+    return matriz2
