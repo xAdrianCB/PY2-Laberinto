@@ -196,7 +196,7 @@ def iniciar_nivel():
     posicion = buscar_posicion(matriz)
     actualizar_interfaz(matriz)
     llaves = [0]
-    movimientos = 0 #no he definido cuantos movimientos son el limite
+    movimientos = obtenerMovimiento()
     ventana.bind("<KeyPress>",lambda event:juego(event,matriz, posicion, llaves,movimientos,matriz_f))
 #E: n/a
 #S:
@@ -557,11 +557,35 @@ def no_obstaculos_v(matriz,col,menor,mayor,obstaculos):
             if matriz[n][col] == ob:
                 return False
     return True
+#E: pantalla
+#S: se encarga de borrar y ejecuta el argumento
+#R: n/a
+def cambio(funcion):
+    for widget in ventana.winfo_children():
+        widget.destroy()
+    funcion()
+#E: n/a
+#S: nterfaz con botones que manda a otras ventanas
+#R: n/a
+def mostrar_menu():
+    menu =tk.Frame(ventana)
+    menu.pack
+    titulo = tk.Label(menu, text = "Menu principal")
+    titulo.pack
+    iniciar = tk.Button(menu,text="Inciiar partida",command=lambda: cambio(mostrar_niveles))
+    iniciar.pack()
+    continuar = tk.Button(menu,text="Continuar partida",command=lambda: cambio(continuar_partida))
+    continuar.pack()
+    marcas = tk.Button(menu,text="Mejores marcas",command=lambda: cambio(mostrar_marcas))
+    marcas.pack()
+    salir = tk.Button(menu,text="sALIR",command=ventana.destroy)
+    salir.pack()
+
 ventana = tk.Tk()
 ventana.geometry("400x400")
 menu_principal = tk.Button(ventana,text="Menu Principal")
 menu_principal.pack()
-seleccionNivel = tk.Button(ventana,text="Seleccion de nivel")
+seleccionNivel = tk.Button(ventana,text="Seleccion de nivel",command=lambda:niveles)
 seleccionNivel.pack()
 pantallaJuego = tk.Button(ventana,text="Pantalla de Juego",command=iniciar_nivel)
 pantallaJuego.pack()
