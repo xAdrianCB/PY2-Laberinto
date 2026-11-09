@@ -429,7 +429,7 @@ def movimiento_guardianes(matriz, matriz2):
                     matriz[fila][col-1] = "<"
 
             if matriz[fila][col] == "^":
-                if matriz[fila][col+1] == "J":
+                if matriz[fila-1][col] == "J":
                     return True
                 if matriz[fila-1][col] in obstaculos:
                     matriz[fila][col] = "v"
@@ -441,12 +441,12 @@ def movimiento_guardianes(matriz, matriz2):
                     matriz[fila-1][col] = "^"
 
             if matriz[fila][col] == "v":
-                if matriz[fila][col+1] == "J":
+                if matriz[fila+1][col] == "J":
                     return True
                 if matriz[fila][col-1] in obstaculos:
                     matriz[fila][col] = "^"
-                elif matriz[fila][col+1] == ".":
-                    matriz[fila][col-1] = "v"
+                elif matriz[fila+1][col] == ".":
+                    matriz[fila+1][col] = "v"
                     matriz[fila][col] = "."
                 else:
                     matriz2[fila][col-1] = matriz[fila][col-1]
@@ -519,6 +519,7 @@ def no_obstaculos_h(matriz,fila,menor,mayor,obstaculos):
         for ob in obstaculos:
             if matriz[fila][n] == ob:
                 return False
+    return True
 #E: matriz,fila,menor,mayor,obstaculos
 #S: retorna False si encuentra un obstaculo entre los dos indices
 #R: n/a
@@ -527,6 +528,7 @@ def no_obstaculos_v(matriz,col,menor,mayor,obstaculos):
         for ob in obstaculos:
             if matriz[n][col] == ob:
                 return False
+    return True
 ventana = tk.Tk()
 ventana.geometry("400x400")
 menu_principal = tk.Button(ventana,text="Menu Principal")
