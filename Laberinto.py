@@ -54,18 +54,19 @@ def iniciar_nivel():
     posicion = buscar_posicion(matriz)
     llaves = []
     movimientos = 0 #no he definido cuantos movimientos son el limite
-    objetos = 0
+    objetos = []
     ventana.bind("<KeyPress>",lambda event:juego(event,matriz, posicion, llaves, objetos,movimientos))
 #E: n/a
 #S:
 #R:
-def juego(event,matriz,posicion,llaves,movimientos):
+def juego(event,matriz,posicion,llaves,objetos,movimientos):
     while True:
         tecla = event.keysym
         if detectar_movimiento(tecla,matriz,posicion):
             if movimiento_puerta(tecla,matriz,posicion,llaves):
-                return chicken_winner()
-            if movimiento_jugador(tecla,matriz,posicion,llaves):
+                movimientos-=1
+                return chicken_winner()  
+            if movimiento_jugador(tecla,matriz,posicion,llaves,objetos):
                 movimientos-=1
                 if movimientos == 0:
                     return game_over()
@@ -117,3 +118,90 @@ def movimiento_puerta(tecla,matriz,posicion,llaves):
                         if verificar_objetos(matriz):
                             return True
             return False
+#E: tecla,matriz,posicion,llaves
+#S: retorna True o False segun cumple las condiciones/ modifica la matriz directamente
+#R: n/a
+def movimiento_jugador(tecla,matriz,posicion,llaves,objetos):
+    llave = ["1","2","3","4","5","6","7","8","9"]
+    guardias = [">","<","^","v","O"]
+    if tecla == "w":
+        if matriz[posicion[0]-1][posicion[1]] == ".":
+            matriz[posicion[0]][posicion[1]] = "."
+            matriz[posicion[0]-1][posicion[1]] = "J"
+            return True
+        if matriz[posicion[0]-1][posicion[1]] == "*":
+            objetos[0] += 1
+            matriz[posicion[0]][posicion[1]] = "."
+            matriz[posicion[0]-1][posicion[1]] = "J"
+        for i in llave:
+            if matriz[posicion[0]-1][posicion[1]] == i:
+                matriz[posicion[0]][posicion[1]] = "."
+                matriz[posicion[0]-1][posicion[1]] = "J"
+                llaves[0]  = i
+                posicion[0]-= 1
+                return True
+        for i in guardias:
+            if matriz[posicion[0]-1][posicion[1]] == i:
+                return game_over()
+        return False
+    elif tecla == "s":
+        if matriz[posicion[0]+1][posicion[1]] == ".":
+            matriz[posicion[0]][posicion[1]] = "."
+            matriz[posicion[0]+1][posicion[1]] = "J"
+            return True
+        if matriz[posicion[0]+1][posicion[1]] == "*":
+                objetos += 1
+                matriz[posicion[0]][posicion[1]] = "."
+                matriz[posicion[0]+1][posicion[1]] = "J"
+        for i in llave:
+            if matriz[posicion[0]+1][posicion[1]] == i:
+                matriz[posicion[0]][posicion[1]] = "."
+                matriz[posicion[0]+1][posicion[1]] = "J"
+                llaves[0]  = i
+                posicion[0]+= 1
+                return True
+        for i in guardias:
+            if matriz[posicion[0]+1][posicion[1]] == i:
+                return game_over()
+        return False
+    elif tecla == "d":  
+        if matriz[posicion[0]][posicion[1]+1] == ".":
+            matriz[posicion[0]][posicion[1]] = "."
+            matriz[posicion[0]][posicion[1]+1] = "J"
+            return True
+        if matriz[posicion[0]][posicion[1]+1] == "*":
+            objetos += 1
+            matriz[posicion[0]][posicion[1]] = "."
+            matriz[posicion[0]][posicion[1]+1] = "J"
+        for i in llave:
+            if matriz[posicion[0]][posicion[1]+1] == i:
+                matriz[posicion[0]][posicion[1]] = "."
+                matriz[posicion[0]][posicion[1]+1] = "J"
+                llaves[0]  = i
+                posicion[1]+= 1
+                return True
+        for i in guardias:
+            if matriz[posicion[0]][posicion[1]+1] == i:
+                return game_over()
+        return False
+    elif tecla == "a":  
+        if matriz[posicion[0]][posicion[1]-1] == ".":
+            matriz[posicion[0]][posicion[1]] = "."
+            matriz[posicion[0]][posicion[1]-1] = "J"
+            return True
+        
+        if matriz[posicion[0]][posicion[1]-1] == "*":
+            objetos += 1
+            matriz[posicion[0]][posicion[1]] = "."
+            matriz[posicion[0]][posicion[1]-1] = "J"
+        for i in llave:
+            if matriz[posicion[0]][posicion[1]-1] == i:
+                matriz[posicion[0]][posicion[1]] = "."
+                matriz[posicion[0]][posicion[1]-1] = "J"
+                llaves[0] = i
+                posicion[1]-= 1
+                return True
+        for i in guardias:
+            if matriz[posicion[0]][posicion[1]-1] == i:
+                return game_over()
+        return False
