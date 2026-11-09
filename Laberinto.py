@@ -44,7 +44,10 @@ def cargar_mapa(nivel):
             if len(lista) != len(lista[0]):
                 if validar_rectangular(lista):
                     if encontrar_puerta(lista):
-                        return lista
+                        if bordeCompleto(lista):
+                            if validar_jugadorsalida(lista):
+                                if validar_objeto(lista)
+                                    return lista
     else:
         print("Error: nombre debe ser tipo string")
 #E: matriz
@@ -159,34 +162,36 @@ def detectar_movimiento(tecla,M,cor):
 #S:
 #R:
 def actualizar_interfaz(matriz):
-    imagen_jugador = tkPhotoImage(file="jugador.png")
-    imagen_pared = tkPhotoImage(file="pared.png")
-    imagen_suelo = tkPhotoImage(file="suelo.png")
-    imagen_salida = tkPhotoImage(file="salida.png")
-    imagen_puerta = tkPhotoImage(file="puerta.png")
-    imagen_llave = tkPhotoImage(file="llave.png")
-
-    imagenes =  [["J",imagen_jugador],["#",imagen_pared],[".",imagen_suelo],["S",imagen_salida],["A",imagen_puerta],["1",imagen_llave]]
 
     for fil in range(len(matriz)):
         for col in range(len(matriz[fil])):
             elemento = matriz[fil][col]
             if elemento in ["A","B","C","D","E","F","G","H","I"]: 
-                imagen = imagen_puerta
+                color = "orange"
             elif elemento in ["1","2","3","4","5","6","7","8","9"]:
-                imagen = imagen_llave
+                color = "yellow"
+            elif elemento == "#":
+                color = "grey"
+            elif elemento == "J":
+                color = "blue"
+            elif elemento == "S":
+                color = "green"
+            elif elemento == ".":
+                color = "white"
+            elif elemento in ["<",">","^","v"]:
+                color = "red"
+            elif elemento == "O":
+                color = "purple"
             else:
-                for elem in imagenes:
-                    if elem[0] == elemento:
-                        imagen = elem[1]
-                        break
-            etiqueta = tk.Label(marco,image=imagen)
+                color = "white"
+            etiqueta = tk.Label(marco,text =elemento,width=3,height=2,bg=color,borderwidth=1)
             etiqueta.grid(row=fil, column=col)
 
 def iniciar_nivel():
+    matriz = cargar_mapa("nivel1.txt") #aqui debo interactur con la interfaz
     matriz_f = matriz_segundo_plano(matriz)
-    matriz = cargar_archivo("nivel1.txt") #aqui debo interactur con la interfaz
     posicion = buscar_posicion(matriz)
+    actualizar_interfaz(matriz)
     llaves = []
     movimientos = 0 #no he definido cuantos movimientos son el limite
     ventana.bind("<KeyPress>",lambda event:juego(event,matriz, posicion, llaves,movimientos,matriz_f))
@@ -199,7 +204,7 @@ def juego(event,matriz,posicion,llaves,movimientos,matriz_f):
         if detectar_movimiento(tecla,matriz,posicion):
             if movimiento_puerta(tecla,matriz,posicion,llaves):
                 print("puerta abierta")
-            if movimiento_salida(tecla,matriz,posicion,llaves):
+            if movimiento_salida(tecla,matriz,posicion):
                 movimiento-= 1
                 #actualizar_interfaz()
                 return chiken_winner()
@@ -389,7 +394,7 @@ def matriz_segundo_plano(matriz):
         temp = []
         for col in fila:
             temp+= [0]
-        matriz2 += temp
+        matriz2 += [temp]
     return matriz2
 
 #E: matriz, matriz2
