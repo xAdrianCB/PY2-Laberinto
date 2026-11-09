@@ -77,6 +77,25 @@ def bordeCompleto(matriz):
     return True
 
 #E: matriz
+#S:
+#R:
+def validar_jugadorsalida(matriz):
+    salida = []
+    jugador = []
+    for fila in matriz:
+        for elem in fila:
+            if elem == "S":
+                salida+= elem
+            if elem == "J":
+                jugador+= elem
+    if len(jugador)!=1:
+        return False
+    if len(salida)!= 1:
+        return False
+    return True
+
+
+#E: matriz
 #S: valor booleano, True si todos los candados tiene su llave correspondiente y no se repiten las llaves
 #R: n/a
 def encontrar_puerta(matriz):
