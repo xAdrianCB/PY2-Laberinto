@@ -46,7 +46,7 @@ def cargar_mapa(nivel):
                     if encontrar_puerta(lista):
                         if bordeCompleto(lista):
                             if validar_jugadorsalida(lista):
-                                if validar_objeto(lista)
+                                if validar_objeto(lista):
                                     return lista
     else:
         print("Error: nombre debe ser tipo string")
@@ -407,10 +407,9 @@ def movimiento_guardianes(matriz, matriz2):
             if matriz[fila][col] == ">":
                 if matriz[fila][col+1] == "J":
                     return True
-                for i in obstaculos:
-                    if matriz[fila][col+1] == i:
-                        matriz[fila][col] = "<"
-                if matriz[fila][col+1] == ".":
+                if matriz[fila][col+1] in obstaculos:
+                    matriz[fila][col] = "<"
+                elif matriz[fila][col+1] == ".":
                     matriz[fila][col+1] = ">"
                     matriz[fila][col] = "."
                 else:
@@ -418,12 +417,11 @@ def movimiento_guardianes(matriz, matriz2):
                     matriz[fila][col+1] = ">"
 
             if matriz[fila][col] == "<":
-                if matriz[fila][col+1] == "J":
+                if matriz[fila][col-1] == "J":
                     return True
-                for i in obstaculos:
-                    if matriz[fila][col-1] == i:
-                        matriz[fila][col] = ">"
-                if matriz[fila][col+1] == ".":
+                if matriz[fila][col-1] in obstaculos:
+                    matriz[fila][col] = ">"
+                elif matriz[fila][col-1] == ".":
                     matriz[fila][col-1] = "<"
                     matriz[fila][col] = "."
                 else:
@@ -433,10 +431,9 @@ def movimiento_guardianes(matriz, matriz2):
             if matriz[fila][col] == "^":
                 if matriz[fila][col+1] == "J":
                     return True
-                for i in obstaculos:
-                    if matriz[fila-1][col] == i:
-                        matriz[fila][col] = "v"
-                if matriz[fila-1][col] == ".":
+                if matriz[fila-1][col] in obstaculos:
+                    matriz[fila][col] = "v"
+                elif matriz[fila-1][col] == ".":
                     matriz[fila-1][col] = "^"
                     matriz[fila][col] = "."
                 else:
@@ -446,10 +443,9 @@ def movimiento_guardianes(matriz, matriz2):
             if matriz[fila][col] == "v":
                 if matriz[fila][col+1] == "J":
                     return True
-                for i in obstaculos:
-                    if matriz[fila][col-1] == i:
-                        matriz[fila][col] = "^"
-                if matriz[fila][col+1] == ".":
+                if matriz[fila][col-1] in obstaculos:
+                    matriz[fila][col] = "^"
+                elif matriz[fila][col+1] == ".":
                     matriz[fila][col-1] = "v"
                     matriz[fila][col] = "."
                 else:
