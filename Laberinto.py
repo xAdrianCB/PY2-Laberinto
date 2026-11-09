@@ -276,6 +276,7 @@ def movimiento_jugador(tecla,matriz,posicion,llaves):
             matriz[posicion[0]][posicion[1]] = "."
             matriz[posicion[0]-1][posicion[1]] = "J"
             posicion[0]-= 1
+            return True
         for i in llave:
             if matriz[posicion[0]-1][posicion[1]] == i:
                 matriz[posicion[0]][posicion[1]] = "."
@@ -297,6 +298,7 @@ def movimiento_jugador(tecla,matriz,posicion,llaves):
                 matriz[posicion[0]][posicion[1]] = "."
                 matriz[posicion[0]+1][posicion[1]] = "J"
                 posicion[0]+= 1
+                return True
         for i in llave:
             if matriz[posicion[0]+1][posicion[1]] == i:
                 matriz[posicion[0]][posicion[1]] = "."
@@ -318,6 +320,7 @@ def movimiento_jugador(tecla,matriz,posicion,llaves):
             matriz[posicion[0]][posicion[1]] = "."
             matriz[posicion[0]][posicion[1]+1] = "J"
             posicion[1]+= 1
+            return True
         for i in llave:
             if matriz[posicion[0]][posicion[1]+1] == i:
                 matriz[posicion[0]][posicion[1]] = "."
@@ -340,6 +343,7 @@ def movimiento_jugador(tecla,matriz,posicion,llaves):
             matriz[posicion[0]][posicion[1]] = "."
             matriz[posicion[0]][posicion[1]-1] = "J"
             posicion[1]-= 1
+            return True
         for i in llave:
             if matriz[posicion[0]][posicion[1]-1] == i:
                 matriz[posicion[0]][posicion[1]] = "."
