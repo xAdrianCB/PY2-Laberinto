@@ -252,3 +252,138 @@ def matriz_segundo_plano(matriz):
             temp+= [0]
         matriz2 += temp
     return matriz2
+
+#E: matriz, matriz2
+#S: retorna True si algun guardia o vigilante atrapa el jugador
+#R: n/a
+def movimiento_guardianes(matriz, matriz2):
+    obstaculos = ["#","A","B","C","D","E","F","G","H","I"]
+    for fila in range(len(matriz)):
+        for col in range(len(matriz[fila])):
+            if matriz[fila][col] == ">":
+                if matriz[fila][col+1] == "J":
+                    return True
+                for i in obstaculos:
+                    if matriz[fila][col+1] == i:
+                        matriz[fila][col] = "<"
+                if matriz[fila][col+1] == ".":
+                    matriz[fila][col+1] = ">"
+                    matriz[fila][col] = "."
+                else:
+                    matriz2[fila][col+1] = matriz[fila][col+1]
+                    matriz[fila][col+1] = ">"
+
+            if matriz[fila][col] == "<":
+                if matriz[fila][col+1] == "J":
+                    return True
+                for i in obstaculos:
+                    if matriz[fila][col-1] == i:
+                        matriz[fila][col] = ">"
+                if matriz[fila][col+1] == ".":
+                    matriz[fila][col-1] = "<"
+                    matriz[fila][col] = "."
+                else:
+                    matriz2[fila][col-1] = matriz[fila][col-1]
+                    matriz[fila][col-1] = "<"
+
+            if matriz[fila][col] == "^":
+                if matriz[fila][col+1] == "J":
+                    return True
+                for i in obstaculos:
+                    if matriz[fila-1][col] == i:
+                        matriz[fila][col] = "v"
+                if matriz[fila-1][col] == ".":
+                    matriz[fila-1][col] = "^"
+                    matriz[fila][col] = "."
+                else:
+                    matriz2[fila-1][col] = matriz[fila-1][col]
+                    matriz[fila-1][col] = "^"
+
+            if matriz[fila][col] == "v":
+                if matriz[fila][col+1] == "J":
+                    return True
+                for i in obstaculos:
+                    if matriz[fila][col-1] == i:
+                        matriz[fila][col] = "^"
+                if matriz[fila][col+1] == ".":
+                    matriz[fila][col-1] = "v"
+                    matriz[fila][col] = "."
+                else:
+                    matriz2[fila][col-1] = matriz[fila][col-1]
+                    matriz[fila][col-1] = "v"
+
+            if matriz[fila][col] == "O":
+                if matriz[fila-1][col] == "J":
+                    matriz[fila-1][col] = "O":
+                    matriz[fila][col] = ".":
+                    return True
+                if matriz[fila+1][col] == "J":
+                    matriz[fila+1][col] = "0"
+                    matriz[fila][col] = "."
+                    return True
+                if matriz[fila][col+1] == "J":
+                    matriz[fila][col+1] = "O"
+                    matriz[fila][col] = "."
+                    return True
+                if matriz[fila][col-1] == "J":
+                    matriz[fila][col-1] = "O"
+                    matriz[fila][col] = "."
+                    return True
+
+                #verificacion horizontal
+                for i in range(len(matriz[fila])):
+                    if matriz[fila][i] == "J":
+                        if i>col:
+                            if no_obstaculos_h(matriz,fila,col,i,obstaculos):
+                                if matriz[fila][col+1] == ".":
+                                    matriz[fila][col+1] = "O"
+                                    matriz[fila][col] = "."
+                                else:
+                                    matriz2[fila][col+1] = matriz[fila][col+1]
+                                    matriz[fila][col+1] = "O"
+                                    matriz[fila][col] = "."
+                        else:
+                            if no_obstaculos_h(matriz,fila,i,col,obstaculos):
+                                if matriz[fila][col-1] == ".":
+                                    matriz[fila][col-1] = "O"
+                                    matriz[fila][col] = "."
+                                else:
+                                    matriz2[fila][col-1] = matriz[fila][col-1]
+                                    matriz[fila][col-1] = "O"
+                                    matriz[fila][col] = "."
+                for i in range(len(matriz)):
+                    if matriz[i][col] == "J":
+                        if i>fila:
+                            if no_obstaculos_v(matriz,col,fila,i,obstaculos):
+                                if matriz[fila+1][col] == ".":
+                                    matriz[fila+1][col] = "O"
+                                    matriz[fila][col] = "."
+                                else:
+                                    matriz2[fila+1][col] = matriz[fila+1][col]
+                                    matriz[fila+1][col] = "O"
+                                    matriz[fila][col] = "."
+                        else:
+                            if no_obstaculos_v(matriz,col,i,fila,obstaculos):
+                                if matriz[fila-1][col] == ".":
+                                    matriz[fila-1][col] = "O"
+                                    matriz[fila][col] = "."
+                                else:
+                                    matriz2[fila-1][col] = matriz[fila-1][col]
+                                    matriz[fila-1][col] = "O"
+                                    matriz[fila][col] = "."
+#E: matriz,fila,menor,mayor,obstaculos
+#S: retorna False si encuentra un obstaculo entre los dos indices
+#R: n/a
+def no_obstaculos_h(matriz,fila,menor,mayor,obstaculos):
+    for n in range (menor,mayor):
+        for ob in obstaculos:
+            if matriz[fila][n] == ob:
+                return False
+#E: matriz,fila,menor,mayor,obstaculos
+#S: retorna False si encuentra un obstaculo entre los dos indices
+#R: n/a
+def no_obstaculos_v(matriz,col,menor,mayor,obstaculos):
+    for n in range (menor,mayor):
+        for ob in obstaculos:
+            if matriz[n][col] == ob:
+                return False
