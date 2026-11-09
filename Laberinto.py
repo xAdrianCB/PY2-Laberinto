@@ -199,25 +199,24 @@ def iniciar_nivel():
 #S:
 #R:
 def juego(event,matriz,posicion,llaves,movimientos,matriz_f):
-    while True:
-        tecla = event.keysym
-        if detectar_movimiento(tecla,matriz,posicion):
-            if movimiento_puerta(tecla,matriz,posicion,llaves):
-                print("puerta abierta")
-            if movimiento_salida(tecla,matriz,posicion):
-                movimiento-= 1
-                #actualizar_interfaz()
-                return chiken_winner()
-            if movimiento_jugador(tecla,matriz,posicion,llaves):
-                movimientos-=1
-                #actualizar_interfaz()
-                if movimientos == 0:
-                    return game_over()
-                if movimiento_guardianes(matriz,matriz_f): #nota: que retorne False si no atrapo al jugador
-                    return game_over()
-                else:
-                    return
-                    #actualizar_interfaz()
+    tecla = event.keysym
+    if detectar_movimiento(tecla,matriz,posicion):
+        if movimiento_puerta(tecla,matriz,posicion,llaves):
+            print("puerta abierta")
+        if movimiento_salida(tecla,matriz,posicion):
+            movimiento-= 1
+            actualizar_interfaz()
+            return chiken_winner()
+        if movimiento_jugador(tecla,matriz,posicion,llaves):
+            movimientos-=1
+            actualizar_interfaz()
+            if movimientos == 0:
+                return game_over()
+            if movimiento_guardianes(matriz,matriz_f): #nota: que retorne False si no atrapo al jugador
+                return game_over()
+            else:
+                return
+                actualizar_interfaz()
 #E: matriz
 #S: retorn el indice de la posicion de "J" en la matriz
 #R: n/a
