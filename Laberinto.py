@@ -24,14 +24,24 @@ def cargar_archivo(nombre):
 def cargar_mapa(nivel):
     if isinstance(nivel,str):
         lista = []
+        sim = ["#",".","J","S","*",">","<","^","v","O",
+               "A","B","C","D","E","F","G","H","I",
+               "1","2","3","4","5","6","7","8","9"]
         with open(nivel,"r") as archivo:
             lineas = archivo.readlines()
+            dato = lineas[0].strip().split(";")
+            dato = int(dato[1])
+            if not isinstance (dato,int):
+                return "Error: limite de movimiento debe ser un numeroe entero"
+
             indice = 0
             for linea in lineas:
                 if indice != 0:
                     temp=[]
                     for n in linea.strip():
-                        temp+= [n]
+                        for i in sim:
+                            if n == i:
+                                temp+= [n]
                     lista+= [temp]
                 indice += 1
             if len(lista) != len(lista[0]):
@@ -52,6 +62,23 @@ def validar_rectangular(matriz):
     else:
         return "Error: entradaba debe ser tipo lista"
 
+#E: matriz
+#S: valor booleano, True si todos los bordes corresponde a # y false sino
+#R: n/a
+def bordeCompleto(matriz):
+    for fil in range(len(matriz)):
+        for col in range(len(matriz[0])):
+            if fil == 0 or fil == len(matriz)-1:
+                if matriz[fil][col] != "#":
+                    return False
+            if col == 0 or col == len(matriz[0])-1:
+                if matriz[fil][col] != "#":
+                    return False
+    return True
+
+#E: matriz
+#S: valor booleano, True si todos los candados tiene su llave correspondiente y no se repiten las llaves
+#R: n/a
 def encontrar_puerta(matriz):
     puerta1 = ["A","B","C","D","E","F","G","H","I"]
     llaves1 = ["1","2","3","4","5","6","7","8","9"]
