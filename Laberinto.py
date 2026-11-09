@@ -187,12 +187,15 @@ def actualizar_interfaz(matriz):
             etiqueta = tk.Label(marco,text =elemento,width=3,height=2,bg=color,borderwidth=1)
             etiqueta.grid(row=fil, column=col)
 
+#E: aa
+#S:
+#R:
 def iniciar_nivel():
     matriz = cargar_mapa("nivel1.txt") #aqui debo interactur con la interfaz
     matriz_f = matriz_segundo_plano(matriz)
     posicion = buscar_posicion(matriz)
     actualizar_interfaz(matriz)
-    llaves = []
+    llaves = [0]
     movimientos = 0 #no he definido cuantos movimientos son el limite
     ventana.bind("<KeyPress>",lambda event:juego(event,matriz, posicion, llaves,movimientos,matriz_f))
 #E: n/a
@@ -205,18 +208,17 @@ def juego(event,matriz,posicion,llaves,movimientos,matriz_f):
             print("puerta abierta")
         if movimiento_salida(tecla,matriz,posicion):
             movimiento-= 1
-            actualizar_interfaz()
+            actualizar_interfaz(matriz)
             return chiken_winner()
         if movimiento_jugador(tecla,matriz,posicion,llaves):
             movimientos-=1
-            actualizar_interfaz()
+            actualizar_interfaz(matriz)
             if movimientos == 0:
                 return game_over()
             if movimiento_guardianes(matriz,matriz_f): #nota: que retorne False si no atrapo al jugador
                 return game_over()
             else:
-                return
-                actualizar_interfaz()
+                actualizar_interfaz(matriz)
 #E: matriz
 #S: retorn el indice de la posicion de "J" en la matriz
 #R: n/a
@@ -415,119 +417,128 @@ def restaurar_objeto(matriz, matriz2, fila, col):
 #R: n/a
 def movimiento_guardianes(matriz, matriz2):
     obstaculos = ["#","A","B","C","D","E","F","G","H","I"]
+    posiciones = []
     for fila in range(len(matriz)):
         for col in range(len(matriz[fila])):
-            if matriz[fila][col] == ">":
-                if matriz[fila][col+1] == "J":
-                    return True
-                if matriz[fila][col+1] in obstaculos:
-                    matriz[fila][col] = "<"
-                elif matriz[fila][col+1] == ".":
-                    restaurar_objeto(matriz,matriz2,fila,col)
-                    matriz[fila][col+1] = ">"
-                else:
-                    restaurar_objeto(matriz,matriz2,fila,col)
-                    matriz2[fila][col+1] = matriz[fila][col+1]
-                    matriz[fila][col+1] = ">"
+            if matriz[fila][col] in [">","<","^","v","O"]:
+                posiciones+= [[fila,col]]
 
-            if matriz[fila][col] == "<":
-                if matriz[fila][col-1] == "J":
-                    return True
-                if matriz[fila][col-1] in obstaculos:
-                    matriz[fila][col] = ">"
-                elif matriz[fila][col-1] == ".":
-                    restaurar_objeto(matriz,matriz2,fila,col)
-                    matriz[fila][col-1] = "<"
-                else:
-                    restaurar_objeto(matriz,matriz2,fila,col)
-                    matriz2[fila][col-1] = matriz[fila][col-1]
-                    matriz[fila][col-1] = "<"
+    for posicion in posiciones:
+        fila = posicion[0]
+        col = posicion[1]
 
-            if matriz[fila][col] == "^":
-                if matriz[fila-1][col] == "J":
-                    return True
-                if matriz[fila-1][col] in obstaculos:
-                    matriz[fila][col] = "v"
-                elif matriz[fila-1][col] == ".":
-                    restaurar_objeto(matriz,matriz2,fila,col)
-                    matriz[fila-1][col] = "^"
-                else:
-                    restaurar_objeto(matriz,matriz2,fila,col)
-                    matriz2[fila-1][col] = matriz[fila-1][col]
-                    matriz[fila-1][col] = "^"
 
-            if matriz[fila][col] == "v":
-                if matriz[fila+1][col] == "J":
-                    return True
-                if matriz[fila+1][col] in obstaculos:
-                    matriz[fila][col] = "^"
-                elif matriz[fila+1][col] == ".":
-                    restaurar_objeto(matriz,matriz2,fila,col)
-                    matriz[fila+1][col] = "v"
-                else:
-                    restaurar_objeto(matriz,matriz2,fila,col)   
-                    matriz2[fila+1][col] = matriz[fila+1][col]
-                    matriz[fila+1][col] = "v"
+        if matriz[fila][col] == ">":
+            if matriz[fila][col+1] == "J":
+                return True
+            if matriz[fila][col+1] in obstaculos:
+                matriz[fila][col] = "<"
+            elif matriz[fila][col+1] == ".":
+                restaurar_objeto(matriz,matriz2,fila,col)
+                matriz[fila][col+1] = ">"
+            else:
+                restaurar_objeto(matriz,matriz2,fila,col)
+                matriz2[fila][col+1] = matriz[fila][col+1]
+                matriz[fila][col+1] = ">"
 
-            if matriz[fila][col] == "O":
-                if matriz[fila-1][col] == "J":
-                    matriz[fila-1][col] = "O"
-                    matriz[fila][col] = "."
-                    return True
-                if matriz[fila+1][col] == "J":
-                    matriz[fila+1][col] = "0"
-                    matriz[fila][col] = "."
-                    return True
-                if matriz[fila][col+1] == "J":
-                    matriz[fila][col+1] = "O"
-                    matriz[fila][col] = "."
-                    return True
-                if matriz[fila][col-1] == "J":
-                    matriz[fila][col-1] = "O"
-                    matriz[fila][col] = "."
-                    return True
+        elif matriz[fila][col] == "<":
+            if matriz[fila][col-1] == "J":
+                return True
+            if matriz[fila][col-1] in obstaculos:
+                matriz[fila][col] = ">"
+            elif matriz[fila][col-1] == ".":
+                restaurar_objeto(matriz,matriz2,fila,col)
+                matriz[fila][col-1] = "<"
+            else:
+                restaurar_objeto(matriz,matriz2,fila,col)
+                matriz2[fila][col-1] = matriz[fila][col-1]
+                matriz[fila][col-1] = "<"
 
-                #verificacion horizontal
-                for i in range(len(matriz[fila])):
-                    if matriz[fila][i] == "J":
-                        if i>col:
-                            if no_obstaculos_h(matriz,fila,col,i,obstaculos):
-                                if matriz[fila][col+1] == ".":
-                                    matriz[fila][col+1] = "O"
-                                    matriz[fila][col] = "."
-                                else:
-                                    matriz2[fila][col+1] = matriz[fila][col+1]
-                                    matriz[fila][col+1] = "O"
-                                    matriz[fila][col] = "."
-                        else:
-                            if no_obstaculos_h(matriz,fila,i,col,obstaculos):
-                                if matriz[fila][col-1] == ".":
-                                    matriz[fila][col-1] = "O"
-                                    matriz[fila][col] = "."
-                                else:
-                                    matriz2[fila][col-1] = matriz[fila][col-1]
-                                    matriz[fila][col-1] = "O"
-                                    matriz[fila][col] = "."
-                for i in range(len(matriz)):
-                    if matriz[i][col] == "J":
-                        if i>fila:
-                            if no_obstaculos_v(matriz,col,fila,i,obstaculos):
-                                if matriz[fila+1][col] == ".":
-                                    matriz[fila+1][col] = "O"
-                                    matriz[fila][col] = "."
-                                else:
-                                    matriz2[fila+1][col] = matriz[fila+1][col]
-                                    matriz[fila+1][col] = "O"
-                                    matriz[fila][col] = "."
-                        else:
-                            if no_obstaculos_v(matriz,col,i,fila,obstaculos):
-                                if matriz[fila-1][col] == ".":
-                                    matriz[fila-1][col] = "O"
-                                    matriz[fila][col] = "."
-                                else:
-                                    matriz2[fila-1][col] = matriz[fila-1][col]
-                                    matriz[fila-1][col] = "O"
-                                    matriz[fila][col] = "."
+        elif matriz[fila][col] == "^":
+            if matriz[fila-1][col] == "J":
+                return True
+            if matriz[fila-1][col] in obstaculos:
+                matriz[fila][col] = "v"
+            elif matriz[fila-1][col] == ".":
+                restaurar_objeto(matriz,matriz2,fila,col)
+                matriz[fila-1][col] = "^"
+            else:
+                restaurar_objeto(matriz,matriz2,fila,col)
+                matriz2[fila-1][col] = matriz[fila-1][col]
+                matriz[fila-1][col] = "^"
+
+        elif matriz[fila][col] == "v":
+            if matriz[fila+1][col] == "J":
+                return True
+            if matriz[fila+1][col] in obstaculos:
+                matriz[fila][col] = "^"
+            elif matriz[fila+1][col] == ".":
+                restaurar_objeto(matriz,matriz2,fila,col)
+                matriz[fila+1][col] = "v"
+            else:
+                restaurar_objeto(matriz,matriz2,fila,col)   
+                matriz2[fila+1][col] = matriz[fila+1][col]
+                matriz[fila+1][col] = "v"
+
+        elif matriz[fila][col] == "O":
+            if matriz[fila-1][col] == "J":
+                matriz[fila-1][col] = "O"
+                matriz[fila][col] = "."
+                return True
+            if matriz[fila+1][col] == "J":
+                matriz[fila+1][col] = "0"
+                matriz[fila][col] = "."
+                return True
+            if matriz[fila][col+1] == "J":
+                matriz[fila][col+1] = "O"
+                matriz[fila][col] = "."
+                return True
+            if matriz[fila][col-1] == "J":
+                matriz[fila][col-1] = "O"
+                matriz[fila][col] = "."
+                return True
+
+            #verificacion horizontal
+            for i in range(len(matriz[fila])):
+                if matriz[fila][i] == "J":
+                    if i>col:
+                        if no_obstaculos_h(matriz,fila,col,i,obstaculos):
+                            if matriz[fila][col+1] == ".":
+                                matriz[fila][col+1] = "O"
+                                matriz[fila][col] = "."
+                            else:
+                                matriz2[fila][col+1] = matriz[fila][col+1]
+                                matriz[fila][col+1] = "O"
+                                matriz[fila][col] = "."
+                    else:
+                        if no_obstaculos_h(matriz,fila,i,col,obstaculos):
+                            if matriz[fila][col-1] == ".":
+                                matriz[fila][col-1] = "O"
+                                matriz[fila][col] = "."
+                            else:
+                                matriz2[fila][col-1] = matriz[fila][col-1]
+                                matriz[fila][col-1] = "O"
+                                matriz[fila][col] = "."
+            for i in range(len(matriz)):
+                if matriz[i][col] == "J":
+                    if i>fila:
+                        if no_obstaculos_v(matriz,col,fila,i,obstaculos):
+                            if matriz[fila+1][col] == ".":
+                                matriz[fila+1][col] = "O"
+                                matriz[fila][col] = "."
+                            else:
+                                matriz2[fila+1][col] = matriz[fila+1][col]
+                                matriz[fila+1][col] = "O"
+                                matriz[fila][col] = "."
+                    else:
+                        if no_obstaculos_v(matriz,col,i,fila,obstaculos):
+                            if matriz[fila-1][col] == ".":
+                                matriz[fila-1][col] = "O"
+                                matriz[fila][col] = "."
+                            else:
+                                matriz2[fila-1][col] = matriz[fila-1][col]
+                                matriz[fila-1][col] = "O"
+                                matriz[fila][col] = "."
 #E: matriz,fila,menor,mayor,obstaculos
 #S: retorna False si encuentra un obstaculo entre los dos indices
 #R: n/a
