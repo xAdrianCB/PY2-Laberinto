@@ -59,7 +59,7 @@ def iniciar_nivel():
 #E: n/a
 #S:
 #R:
-def juego(matriz,posicion,llaves,movimientos):
+def juego(event,matriz,posicion,llaves,movimientos):
     while True:
         tecla = event.keysym
         if detectar_movimiento(tecla,matriz,posicion):
@@ -81,3 +81,37 @@ def buscar_posicion(matriz):
                 return [fil,col]
             col+= 1
         fil+= 1
+#E: tecla,matriz,posicion,llaves
+#S: retorna False si no cumple las condiciones o retorna la funcion ganadora si las cumple
+#R: n/a
+def movimiento_puerta(tecla,matriz,posicion,llaves):
+    puerta = ["A","B","C","D","E","F","G","H","I"]
+    if tecla == "w":
+        for i in range(len(puerta)-1):
+            if matriz[posicion[0]-1][posicion[1]] == puerta[i]:
+                if int(llaves[0]) == i+1:
+                    if verificar_objetos(matriz): #true si no hay mas objetos en el mapa
+                        return chicken_winner()
+                    #aqui deberia notificar que falta objetos por recoger
+        return False
+    elif tecla == "s":
+        for i in range(len(puerta)-1):
+            if matriz[posicion[0]+1][posicion[1]] == puerta[i]:
+                if int(llaves[0]) == i+1:
+                    if verificar_objetos(matriz):
+                        return chicken_winner()
+        return False
+    elif tecla == "d":
+            for i in range(len(puerta)-1):
+                if matriz[posicion[0]][posicion[1]+1] == puerta[i]:
+                    if int(llaves[0]) == i+1:
+                        if verificar_objetos(matriz):
+                            return chicken_winner()
+            return False
+    elif tecla == "a":
+            for i in range(len(puerta)-1):
+                if matriz[posicion[0]][posicion[1]-1] == puerta[i]:
+                    if int(llaves[0]) == i+1:
+                        if verificar_objetos(matriz):
+                            return chicken_winner()
+            return False
