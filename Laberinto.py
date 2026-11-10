@@ -574,7 +574,7 @@ def mostrar_menu():
     titulo.pack
     iniciar = tk.Button(menu,text="Inciiar partida",command=lambda: cambio(mostrar_niveles))
     iniciar.pack()
-    continuar = tk.Button(menu,text="Continuar partida",command=lambda: cambio(continuar_partida))
+    continuar = tk.Button(menu,text="Continuar partida",command=lambda: cambio(continuarPartida))
     continuar.pack()
     marcas = tk.Button(menu,text="Mejores marcas",command=lambda: cambio(mostrar_marcas))
     marcas.pack()
@@ -613,6 +613,11 @@ def mostrar_marcas():
     regresar = tk.Button(pantalla,text="Regresar Menu",command=lambda: cambio(mostrar_menu))
     regresar.pack()
 
+#E: n/a
+#S: interfaz que muestra las mejores marcas
+#R: n/a
+def continuarPartida(): #temporal
+    mostrar_niveles()
 
 
 
@@ -635,7 +640,7 @@ ventana.mainloop()
 """
 ventana = tk.Tk()
 ventana.geometry("600x500")
-ventana.title("Laberinto")
+ventana.title("PY2_Laberinto")
 
 mostrar_menu()
 
