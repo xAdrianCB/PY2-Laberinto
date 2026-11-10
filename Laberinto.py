@@ -602,6 +602,17 @@ def mostrar_niveles():
     regresar = tk.Button(pantalla,text="Regresar Menu",command=lambda: cambio(mostrar_menu))
     regresar.pack()
 
+#E: n/a
+#S: interfaz que muestra las mejores marcas
+#R: n/a
+def mostrar_marcas():
+    pantalla = tk.Frame(ventana)
+    pantalla.pack()
+    titulo = tk.Label(pantalla,text= "mejores marcas")
+    titulo.pack()
+    regresar = tk.Button(pantalla,text="Regresar Menu",command=lambda: cambio(mostrar_menu))
+    regresar.pack()
+
 
 
 
