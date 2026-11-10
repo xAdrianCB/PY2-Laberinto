@@ -50,6 +50,13 @@ def cargar_mapa(nivel):
                                     return lista
     else:
         print("Error: nombre debe ser tipo string")
+def obtenerMovimiento(nombre):
+    if isinstance(nombre, str):
+        with open(nombre,"r") as archivo:
+            lineas = archivo.readlines()
+            dato = lineas[0].strip().split(";")
+            dato = [dato[1]]
+            return dato
 #E: matriz
 #S: valor booleano, True si cumple con tener la misma cantidad de columnas, False sino
 #R: matriz debe ser tipo lista
@@ -190,13 +197,17 @@ def actualizar_interfaz(matriz):
 #E: aa
 #S:
 #R:
-def iniciar_nivel():
-    matriz = cargar_mapa("nivel1.txt") #aqui debo interactur con la interfaz
+def iniciar_nivel(mapa):
+    global marco
+    marco= tk.Frame(ventana, bg="black")
+    marco.pack()
+
+    matriz = cargar_mapa(mapa) #aqui debo interactur con la interfaz
     matriz_f = matriz_segundo_plano(matriz)
     posicion = buscar_posicion(matriz)
     actualizar_interfaz(matriz)
     llaves = [0]
-    movimientos = obtenerMovimiento()
+    movimientos = obtenerMovimiento(mapa)
     ventana.bind("<KeyPress>",lambda event:juego(event,matriz, posicion, llaves,movimientos,matriz_f))
 #E: n/a
 #S:
@@ -557,7 +568,7 @@ def no_obstaculos_v(matriz,col,menor,mayor,obstaculos):
             if matriz[n][col] == ob:
                 return False
     return True
-#E: pantalla
+#E: funcion
 #S: se encarga de borrar y ejecuta el argumento
 #R: n/a
 def cambio(funcion):
@@ -568,18 +579,18 @@ def cambio(funcion):
 #S: nterfaz con botones que manda a otras ventanas
 #R: n/a
 def mostrar_menu():
-    menu =tk.Frame(ventana)
-    menu.pack
+    menu = tk.Frame(ventana, bg="grey")
+    menu.pack(fill="both", expand=True)
     titulo = tk.Label(menu, text = "Menu principal")
-    titulo.pack
+    titulo.pack(pady=15)
     iniciar = tk.Button(menu,text="Inciiar partida",command=lambda: cambio(mostrar_niveles))
-    iniciar.pack()
+    iniciar.pack(pady=15)
     continuar = tk.Button(menu,text="Continuar partida",command=lambda: cambio(continuarPartida))
-    continuar.pack()
+    continuar.pack(pady=15)
     marcas = tk.Button(menu,text="Mejores marcas",command=lambda: cambio(mostrar_marcas))
-    marcas.pack()
+    marcas.pack(pady=15)
     salir = tk.Button(menu,text="sALIR",command=ventana.destroy)
-    salir.pack()
+    salir.pack(pady=15)
 
 #E: n/a
 #S: interfaz con botones que seleciona niveles
@@ -588,7 +599,7 @@ def mostrar_niveles():
     pantalla = tk.Frame(ventana)
     pantalla.pack()
     titulo= tk.Label(pantalla,text= "Seleccion de nivel")
-    titulo.pack
+    titulo.pack()
     lvl1 = tk.Button(pantalla,text="Nivel 1",command=lambda: cambio(lambda: iniciar_nivel("nivel1.txt")))
     lvl1.pack()
     lvl2 = tk.Button(pantalla,text="Nivel 2",command=lambda: cambio(lambda: iniciar_nivel("nivel2.txt")))
@@ -621,23 +632,6 @@ def continuarPartida(): #temporal
 
 
 
-"""
-ventana = tk.Tk()
-ventana.geometry("400x400")
-menu_principal = tk.Button(ventana,text="Menu Principal")
-menu_principal.pack()
-seleccionNivel = tk.Button(ventana,text="Seleccion de nivel",command=lambda:niveles)
-seleccionNivel.pack()
-pantallaJuego = tk.Button(ventana,text="Pantalla de Juego",command=iniciar_nivel)
-pantallaJuego.pack()
-mejorMarca = tk.Button(ventana,text="Mejores Marcas")
-mejorMarca.pack()
-
-marco = tk.Frame(ventana, bg="black")
-marco.place(x=50, y=50)
-
-ventana.mainloop()
-"""
 ventana = tk.Tk()
 ventana.geometry("600x500")
 ventana.title("PY2_Laberinto")
