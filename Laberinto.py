@@ -50,6 +50,10 @@ def cargar_mapa(nivel):
                                     return lista
     else:
         print("Error: nombre debe ser tipo string")
+
+#E: nombre
+#S: retorna el limite de movimientos del nivel
+#R: entrada nombre debe ser tipo string
 def obtenerMovimiento(nombre):
     if isinstance(nombre, str):
         with open(nombre,"r") as archivo:
@@ -137,9 +141,9 @@ def encontrar_puerta(matriz):
             return False
     return True
 
-#E: aa
-#S:
-#R:
+#E: tecla,M,cor
+#S: retorna valores booleanos, False si topa con pared, True sino
+#R: n/a
 def detectar_movimiento(tecla,M,cor):
     """
     m es la matriz, cor de col y fila, tecla direccion
@@ -165,9 +169,9 @@ def detectar_movimiento(tecla,M,cor):
             else:
                 return False
 
-#E: aa
-#S:
-#R:
+#E: matriz
+#S: n/a, redibuja la interfaz grafica
+#R: n/a
 def actualizar_interfaz(matriz):
 
     for fil in range(len(matriz)):
@@ -194,7 +198,7 @@ def actualizar_interfaz(matriz):
             etiqueta = tk.Label(marco,text =elemento,width=3,height=2,bg=color,borderwidth=1)
             etiqueta.grid(row=fil, column=col)
 
-#E: aa
+#E: mapa
 #S:
 #R:
 def iniciar_nivel(mapa):
@@ -208,9 +212,10 @@ def iniciar_nivel(mapa):
     actualizar_interfaz(matriz)
     llaves = [0]
     movimientos = obtenerMovimiento(mapa)
+    movimientos[0] = int(movimientos[0])
     ventana.bind("<KeyPress>",lambda event:juego(event,matriz, posicion, llaves,movimientos,matriz_f))
-#E: n/a
-#S:
+#E: event,matriz,posicion,llaves,movimientos,matriz_f
+#S: 
 #R:
 def juego(event,matriz,posicion,llaves,movimientos,matriz_f):
     tecla = event.keysym
@@ -218,13 +223,13 @@ def juego(event,matriz,posicion,llaves,movimientos,matriz_f):
         if movimiento_puerta(tecla,matriz,posicion,llaves):
             print("puerta abierta")
         if movimiento_salida(tecla,matriz,posicion):
-            movimiento-= 1
+            movimiento[0]-= 1
             actualizar_interfaz(matriz)
             return chiken_winner()
         if movimiento_jugador(tecla,matriz,posicion,llaves):
-            movimientos-=1
+            movimientos[0]-=1
             actualizar_interfaz(matriz)
-            if movimientos == 0:
+            if movimientos[0] == 0:
                 return game_over()
             if movimiento_guardianes(matriz,matriz_f): #nota: que retorne False si no atrapo al jugador
                 return game_over()
@@ -380,21 +385,21 @@ def movimiento_salida(tecla,matriz,posicion):
                 return True
         return False
     elif tecla == "s":
-        if matriz[posicion[0]-1][posicion[1]] == "S":
+        if matriz[posicion[0]+1][posicion[1]] == "S":
             if verificar_objetos(matriz):
                 matriz[posicion[0]][posicion[1]] = "."
                 matriz[posicion[0]+1][posicion[1]] = "J"
                 return True
         return False
     elif tecla == "d":  
-        if matriz[posicion[0]-1][posicion[1]] == "S":
+        if matriz[posicion[0]][posicion[1]+1] == "S":
             if verificar_objetos(matriz):
                 matriz[posicion[0]][posicion[1]] = "."
                 matriz[posicion[0]][posicion[1]+1] = "J"
                 return True
         return False
     elif tecla == "a":  
-        if matriz[posicion[0]-1][posicion[1]] == "S":
+        if matriz[posicion[0]][posicion[1]-1] == "S":
             if verificar_objetos(matriz):
                 matriz[posicion[0]][posicion[1]] = "."
                 matriz[posicion[0]][posicion[1]-1] = "J"
@@ -600,15 +605,22 @@ def mostrar_niveles():
     pantalla.pack()
     titulo= tk.Label(pantalla,text= "Seleccion de nivel")
     titulo.pack()
-    lvl1 = tk.Button(pantalla,text="Nivel 1",command=lambda: cambio(lambda: iniciar_nivel("nivel1.txt")))
+
+    movimientos1 = obtenerMovimiento("nivel1.txt")
+    movimientos2 = obtenerMovimiento("nivel2.txt")
+    movimientos3 = obtenerMovimiento("nivel3.txt")
+    movimientos4 = obtenerMovimiento("nivel4.txt")
+    movimientos5 = obtenerMovimiento("nivel5.txt")
+
+    lvl1 = tk.Button(pantalla,text="Nivel 1 - Movimientos: " + str(movimientos1[0]),command=lambda: cambio(lambda: iniciar_nivel("nivel1.txt")))
     lvl1.pack()
     lvl2 = tk.Button(pantalla,text="Nivel 2",command=lambda: cambio(lambda: iniciar_nivel("nivel2.txt")))
     lvl2.pack()
-    lvl3 = tk.Button(pantalla,text="Nivel 3",command=lambda: cambio(lambda: iniciar_nivel("nivel2.txt")))
+    lvl3 = tk.Button(pantalla,text="Nivel 3",command=lambda: cambio(lambda: iniciar_nivel("nivel3.txt")))
     lvl3.pack()
-    lvl4 = tk.Button(pantalla,text="Nivel 4",command=lambda: cambio(lambda: iniciar_nivel("nivel2.txt")))
+    lvl4 = tk.Button(pantalla,text="Nivel 4",command=lambda: cambio(lambda: iniciar_nivel("nivel4.txt")))
     lvl4.pack()
-    lvl5 = tk.Button(pantalla,text="Nivel 5",command=lambda: cambio(lambda: iniciar_nivel("nivel2.txt")))
+    lvl5 = tk.Button(pantalla,text="Nivel 5",command=lambda: cambio(lambda: iniciar_nivel("nivel5.txt")))
     lvl5.pack()
     regresar = tk.Button(pantalla,text="Regresar Menu",command=lambda: cambio(mostrar_menu))
     regresar.pack()
@@ -661,6 +673,6 @@ ventana = tk.Tk()
 ventana.geometry("600x500")
 ventana.title("PY2_Laberinto")
 
-mostrar_menu()
+mostrar_registro()
 
 ventana.mainloop()
