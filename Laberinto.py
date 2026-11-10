@@ -581,6 +581,31 @@ def mostrar_menu():
     salir = tk.Button(menu,text="sALIR",command=ventana.destroy)
     salir.pack()
 
+#E: n/a
+#S: interfaz con botones que seleciona niveles
+#R: n/a
+def mostrar_niveles():
+    pantalla = tk.Frame(ventana)
+    pantalla.pack()
+    titulo= tk.Label(pantalla,text= "Seleccion de nivel")
+    titulo.pack
+    lvl1 = tk.Button(pantalla,text="Nivel 1",command=lambda: cambio(lambda: iniciar_nivel("nivel1.txt")))
+    lvl1.pack()
+    lvl2 = tk.Button(pantalla,text="Nivel 2",command=lambda: cambio(lambda: iniciar_nivel("nivel2.txt")))
+    lvl2.pack()
+    lvl3 = tk.Button(pantalla,text="Nivel 3",command=lambda: cambio(lambda: iniciar_nivel("nivel2.txt")))
+    lvl3.pack()
+    lvl4 = tk.Button(pantalla,text="Nivel 4",command=lambda: cambio(lambda: iniciar_nivel("nivel2.txt")))
+    lvl4.pack()
+    lvl5 = tk.Button(pantalla,text="Nivel 5",command=lambda: cambio(lambda: iniciar_nivel("nivel2.txt")))
+    lvl5.pack()
+    regresar = tk.Button(pantalla,text="Regresar Menu",command=lambda: cambio(mostrar_menu))
+    regresar.pack()
+
+
+
+
+"""
 ventana = tk.Tk()
 ventana.geometry("400x400")
 menu_principal = tk.Button(ventana,text="Menu Principal")
@@ -594,5 +619,13 @@ mejorMarca.pack()
 
 marco = tk.Frame(ventana, bg="black")
 marco.place(x=50, y=50)
+
+ventana.mainloop()
+"""
+ventana = tk.Tk()
+ventana.geometry("600x500")
+ventana.title("Laberinto")
+
+mostrar_menu()
 
 ventana.mainloop()
