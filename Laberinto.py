@@ -647,6 +647,16 @@ def mostrar_registro():
     boton =tk.Button(pantalla,text="Continuar",command=lambda: registrarJugador(entrada.get()))
     boton.pack(pady=10)
 
+#E: n/a
+#S: interfaz que cumple la funcion de obtener el nombre XD
+#R: n/a
+def registrarJugador(nombre):
+    global jugador
+    if nombre.strip() != "":
+        jugador = nombre.strip
+        cambio(mostrar_menu)
+    else:
+        print("Porfavor ingrese un nombre :P")
 ventana = tk.Tk()
 ventana.geometry("600x500")
 ventana.title("PY2_Laberinto")
