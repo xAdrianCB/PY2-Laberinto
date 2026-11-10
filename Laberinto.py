@@ -625,12 +625,27 @@ def mostrar_marcas():
     regresar.pack()
 
 #E: n/a
-#S: interfaz que muestra las mejores marcas
+#S: interfaz que muestra los niveles disponibles
 #R: n/a
 def continuarPartida(): #temporal
     mostrar_niveles()
 
+#E: n/a
+#S: interfaz que cumple la funcion de obtener el nombre XD
+#R: n/a
+def mostrar_registro():
+    pantalla=tk.Frame(ventana)
+    pantalla.pack(fill="both", expand=True)
 
+    titulo=tk.Label(pantalla, text="Bienvenido al laberinto")
+    titulo.pack(pady=10)
+
+    texto= tk.Label(pantalla, text="Ingrese su nombre:")
+    texto.pack()
+    entrada =tk.Entry(pantalla)
+    entrada.pack(pady=5)
+    boton =tk.Button(pantalla,text="Continuar",command=lambda: registrarJugador(entrada.get()))
+    boton.pack(pady=10)
 
 ventana = tk.Tk()
 ventana.geometry("600x500")
